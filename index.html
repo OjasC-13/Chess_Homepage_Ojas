@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A responsive chess homepage inspired by Chess.com featuring an interactive chessboard, matchmaking modal, puzzles, lessons, and tournaments.">
+  <title>Chess.com Inspired Homepage — Play Chess Online</title>
+
+  <!-- Google Fonts with clean system font fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- =========================================================
+       1. NAVIGATION BAR (Semantic <header> and <nav>)
+       ========================================================= -->
+  <header class="site-header" id="top">
+    <div class="container nav-container">
+      <!-- Brand Logo -->
+      <a href="#top" class="brand-logo" aria-label="Chess Homepage">
+        <img src="images/logo-pawn.svg" alt="Green Chess Pawn Logo" width="40" height="40">
+        <span class="brand-text">Chess<span class="brand-accent">.com</span></span>
+      </a>
+
+      <!-- Primary Navigation Links -->
+      <nav class="main-nav" id="mainNav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="#hero" class="nav-link active">Play</a></li>
+          <li><a href="#board-preview" class="nav-link">Board Preview</a></li>
+          <li><a href="#features" class="nav-link">Features</a></li>
+          <li><a href="#cta" class="nav-link">Join Now</a></li>
+          <li><a href="#footer" class="nav-link">Community</a></li>
+        </ul>
+
+        <!-- Mobile-only Auth Buttons inside Drawer -->
+        <div class="nav-actions-mobile">
+          <button type="button" class="btn btn-secondary btn-full" data-modal-open="auth" data-auth-mode="login">Log In</button>
+          <button type="button" class="btn btn-primary btn-full" data-modal-open="auth" data-auth-mode="signup">Sign Up</button>
+        </div>
+      </nav>
+
+      <!-- Desktop Auth Buttons -->
+      <div class="nav-actions">
+        <button type="button" class="btn btn-secondary" id="navLoginBtn" data-modal-open="auth" data-auth-mode="login">Log In</button>
+        <button type="button" class="btn btn-primary" id="navSignupBtn" data-modal-open="auth" data-auth-mode="signup">Sign Up</button>
+      </div>
+
+      <!-- Mobile Hamburger Toggle -->
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mainNav">
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content Landmark -->
+  <main>
+
+    <!-- =========================================================
+         2. HERO SECTION
+         ========================================================= -->
+    <section class="hero-section" id="hero" aria-labelledby="heroHeading">
+      <div class="container hero-grid">
+
+        <!-- Left Column: Headline, Stats, and CTAs -->
+        <div class="hero-content">
+          <span class="hero-badge">Free Online Chess Platform</span>
+          <h1 id="heroHeading" class="hero-title">
+            Play Chess Online <br>
+            on the <span class="text-green">#1 Site!</span>
+          </h1>
+          <p class="hero-tagline">
+            Challenge players worldwide in real-time Blitz, Rapid, or Bullet games, sharpen your tactics with daily puzzles, and learn from Grandmaster lessons.
+          </p>
+
+          <!-- Live Platform Statistics -->
+          <div class="hero-stats" aria-label="Live Chess Statistics">
+            <div class="stat-item">
+              <strong class="stat-number" id="gamesCounter">14,820,410</strong>
+              <span class="stat-label">Games Today</span>
+            </div>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat-item">
+              <strong class="stat-number" id="playersCounter">284,590</strong>
+              <span class="stat-label">Playing Now</span>
+            </div>
+          </div>
+
+          <!-- Primary Hero CTA Buttons -->
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary btn-lg" id="heroPlayBtn" data-modal-open="play">
+              <span class="btn-icon" aria-hidden="true">♟</span>
+              <span>
+                <strong>Play Now</strong>
+                <small>Play vs someone at your level</small>
+              </span>
+            </button>
+
+            <button type="button" class="btn btn-dark btn-lg" id="heroBotBtn">
+              <span class="btn-icon" aria-hidden="true">🤖</span>
+              <span>
+                <strong>Play Bots</strong>
+                <small>Practice against smart AI</small>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Stylized Hero Visual -->
+        <div class="hero-visual">
+          <div class="hero-card">
+            <img
+              src="images/hero-chess-graphic.svg"
+              alt="Chess King and Knight pieces over a green and cream chessboard"
+              class="hero-image"
+              width="420"
+              height="340">
+            <div class="quick-formats" aria-label="Quick Time Controls">
+              <button type="button" class="format-pill" data-time="1 min Bullet">⚡ 1 min</button>
+              <button type="button" class="format-pill" data-time="3 min Blitz">🔥 3 min</button>
+              <button type="button" class="format-pill" data-time="10 min Rapid">⏱ 10 min</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. CHESSBOARD / GAME PREVIEW SECTION (Interactive)
+         ========================================================= -->
+    <section class="board-section" id="board-preview" aria-labelledby="boardHeading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Interactive Preview</span>
+          <h2 id="boardHeading" class="section-title">Try a Live Chessboard Right Here</h2>
+          <p class="section-subtitle">
+            Click any piece to see valid moves, play out classic openings, or solve today's featured Mate-in-2 puzzle.
+          </p>
+        </div>
+
+        <div class="board-workspace">
+          <!-- Interactive 8x8 Chessboard Container -->
+          <div class="board-frame">
+            <div class="board-player-bar top-player">
+              <div class="player-info">
+                <span class="player-avatar black-avatar" aria-hidden="true">🤖</span>
+                <div>
+                  <strong id="topPlayerName">Coach Bot</strong>
+                  <span class="player-rating" id="topPlayerRating">(1200)</span>
+                </div>
+              </div>
+              <span class="clock-badge" id="topClock">10:00</span>
+            </div>
+
+            <!-- 8x8 Grid generated dynamically by script.js -->
+            <div
+              class="chessboard"
+              id="chessboard"
+              role="grid"
+              aria-label="Interactive 8 by 8 Chessboard">
+            </div>
+
+            <div class="board-player-bar bottom-player">
+              <div class="player-info">
+                <span class="player-avatar white-avatar" aria-hidden="true">♔</span>
+                <div>
+                  <strong id="bottomPlayerName">You (White)</strong>
+                  <span class="player-rating" id="bottomPlayerRating">(1200)</span>
+                </div>
+              </div>
+              <span class="clock-badge active-clock" id="bottomClock">10:00</span>
+            </div>
+          </div>
+
+          <!-- Right Control Panel for the Chessboard -->
+          <aside class="board-sidebar" aria-label="Game Preview Controls">
+            <div class="sidebar-card">
+              <div class="turn-status" id="turnStatus">
+                <span class="turn-dot white-dot" id="turnDot"></span>
+                <span id="turnText">White to Move</span>
+                <span class="mode-badge" id="gameModeBadge">vs Bot</span>
+              </div>
+
+              <p class="board-caption" id="boardCaption">
+                Playing vs Coach Bot (1200). Make your opening move as White!
+              </p>
+
+              <!-- Match Mode & Bot Difficulty -->
+              <div class="control-group">
+                <span class="control-label">Opponent Mode</span>
+                <div class="mode-toggle-grid">
+                  <button type="button" class="mode-btn active" id="modeBotBtn" data-mode="bot">🤖 vs Bot (AI)</button>
+                  <button type="button" class="mode-btn" id="modeLocalBtn" data-mode="local">👥 2-Player</button>
+                </div>
+
+                <div class="bot-difficulty-row" id="botDifficultyRow">
+                  <button type="button" class="diff-btn" data-difficulty="easy">Easy (600)</button>
+                  <button type="button" class="diff-btn active" data-difficulty="medium">Coach (1200)</button>
+                  <button type="button" class="diff-btn" data-difficulty="hard">Master (1800)</button>
+                </div>
+              </div>
+
+              <!-- Position Presets -->
+              <div class="control-group">
+                <span class="control-label">Board Presets</span>
+                <div class="preset-grid">
+                  <button type="button" class="preset-btn active" data-preset="standard">Standard</button>
+                  <button type="button" class="preset-btn" data-preset="puzzle">Daily Puzzle</button>
+                  <button type="button" class="preset-btn" data-preset="sicilian">Sicilian Defense</button>
+                  <button type="button" class="preset-btn" data-preset="queensGambit">Queen's Gambit</button>
+                </div>
+              </div>
+
+              <!-- Move History Log -->
+              <div class="control-group">
+                <span class="control-label">Move Notation</span>
+                <div class="move-history" id="moveHistory" aria-live="polite">
+                  <span class="move-placeholder">No moves played yet.</span>
+                </div>
+              </div>
+
+              <!-- Board Action Buttons -->
+              <div class="board-controls">
+                <button type="button" class="btn btn-secondary" id="hintBtn">💡 Hint</button>
+                <button type="button" class="btn btn-secondary" id="flipBoardBtn">⇅ Flip</button>
+                <button type="button" class="btn btn-primary" id="resetBoardBtn">↺ New Match</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. FEATURES SECTION (Play Online, Puzzles, Lessons, Tournaments)
+         ========================================================= -->
+    <section class="features-section" id="features" aria-labelledby="featuresHeading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Everything You Need</span>
+          <h2 id="featuresHeading" class="section-title">Level Up Every Part of Your Game</h2>
+          <p class="section-subtitle">
+            Whether you are playing your first game or chasing a title, explore the four pillars of our chess experience.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <!-- Feature Card 1: Play Online -->
+          <article class="feature-card">
+            <div class="feature-icon-wrap">
+              <img src="images/feature-play.svg" alt="Play Online lightning icon" width="56" height="56">
+            </div>
+            <h3 class="feature-title">Play Online</h3>
+            <p class="feature-desc">
+              Get paired instantly in Bullet, Blitz, Rapid, or Daily correspondence games with fair-play rating matchmaking.
+            </p>
+            <button type="button" class="feature-link" data-feature="Play Online">
+              Start a Match →
+            </button>
+          </article>
+
+          <!-- Feature Card 2: Puzzles -->
+          <article class="feature-card">
+            <div class="feature-icon-wrap">
+              <img src="images/feature-puzzles.svg" alt="Chess Puzzles icon" width="56" height="56">
+            </div>
+            <h3 class="feature-title">Puzzles</h3>
+            <p class="feature-desc">
+              Train tactical vision with thousands of curated forks, pins, sacrifices, and Puzzle Rush speed challenges.
+            </p>
+            <button type="button" class="feature-link" data-feature="Puzzles">
+              Solve Daily Puzzle →
+            </button>
+          </article>
+
+          <!-- Feature Card 3: Lessons -->
+          <article class="feature-card">
+            <div class="feature-icon-wrap">
+              <img src="images/feature-lessons.svg" alt="Interactive Chess Lessons icon" width="56" height="56">
+            </div>
+            <h3 class="feature-title">Lessons</h3>
+            <p class="feature-desc">
+              Master openings, middlegame strategy, and essential endgames with guided step-by-step coach courses.
+            </p>
+            <button type="button" class="feature-link" data-feature="Lessons">
+              Browse Courses →
+            </button>
+          </article>
+
+          <!-- Feature Card 4: Tournaments -->
+          <article class="feature-card">
+            <div class="feature-icon-wrap">
+              <img src="images/feature-tournaments.svg" alt="Chess Tournaments trophy icon" width="56" height="56">
+            </div>
+            <h3 class="feature-title">Tournaments</h3>
+            <p class="feature-desc">
+              Compete in hourly Arena sprints, Swiss club championships, and weekend community cups for leaderboard glory.
+            </p>
+            <button type="button" class="feature-link" data-feature="Tournaments">
+              View Arenas →
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. CALL-TO-ACTION SECTION
+         ========================================================= -->
+    <section class="cta-section" id="cta" aria-labelledby="ctaHeading">
+      <div class="container">
+        <div class="cta-box">
+          <div class="cta-text">
+            <span class="section-eyebrow">Join the Community</span>
+            <h2 id="ctaHeading" class="cta-title">Ready to Make Your Next Move?</h2>
+            <p class="cta-desc">
+              Create a free account to save your games, track your rating progress, and challenge friends around the globe.
+            </p>
+
+            <!-- Interactive Skill Level Selector -->
+            <div class="skill-picker" role="group" aria-label="Select your chess experience level">
+              <span class="skill-label">Your Experience:</span>
+              <button type="button" class="skill-chip active" data-skill="Beginner">Beginner</button>
+              <button type="button" class="skill-chip" data-skill="Intermediate">Intermediate</button>
+              <button type="button" class="skill-chip" data-skill="Advanced">Advanced</button>
+            </div>
+          </div>
+
+          <div class="cta-actions">
+            <button type="button" class="btn btn-primary btn-lg" id="ctaSignupBtn" data-modal-open="auth" data-auth-mode="signup">
+              Create Free Account
+            </button>
+            <button type="button" class="btn btn-secondary btn-lg" id="ctaPlayBtn" data-modal-open="play">
+              Play as Guest
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       6. FOOTER SECTION
+       ========================================================= -->
+  <footer class="site-footer" id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Brand Summary -->
+        <div class="footer-brand">
+          <a href="#top" class="brand-logo">
+            <img src="images/logo-pawn.svg" alt="Chess Pawn Logo" width="34" height="34">
+            <span class="brand-text">Chess<span class="brand-accent">.com</span></span>
+          </a>
+          <p class="footer-about">
+            A responsive chess web interface inspired by Chess.com, crafted with semantic HTML5, modern CSS Grid &amp; Flexbox, and vanilla JavaScript.
+          </p>
+        </div>
+
+        <!-- Important Links -->
+        <div class="footer-col">
+          <h3 class="footer-heading">Play</h3>
+          <ul class="footer-links">
+            <li><a href="#hero" data-footer-link="Live Chess">Live Chess</a></li>
+            <li><a href="#board-preview" data-footer-link="Daily Puzzle">Daily Puzzle</a></li>
+            <li><a href="#features" data-footer-link="Arena Tournaments">Tournaments</a></li>
+            <li><a href="#hero" data-footer-link="Play vs Computer">Play Bots</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Learn</h3>
+          <ul class="footer-links">
+            <li><a href="#features" data-footer-link="Chess Lessons">Lessons</a></li>
+            <li><a href="#board-preview" data-footer-link="Opening Explorer">Opening Explorer</a></li>
+            <li><a href="#features" data-footer-link="Tactics Trainer">Tactics Trainer</a></li>
+            <li><a href="#cta" data-footer-link="Beginner Guide">Beginner Guide</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Connect</h3>
+          <ul class="footer-links">
+            <li><a href="#footer" data-footer-link="Help & Support">Support</a></li>
+            <li><a href="#footer" data-footer-link="Fair Play Policy">Fair Play</a></li>
+            <li><a href="#footer" data-footer-link="Privacy Policy">Privacy</a></li>
+            <li><a href="#footer" data-footer-link="Terms of Service">Terms</a></li>
+          </ul>
+
+          <!-- Social Media Icons -->
+          <div class="social-links" aria-label="Social Media Links">
+            <a href="#footer" class="social-icon" aria-label="GitHub" data-social="GitHub">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-1.95c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.03 11.03 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+              </svg>
+            </a>
+            <a href="#footer" class="social-icon" aria-label="YouTube" data-social="YouTube">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/>
+              </svg>
+            </a>
+            <a href="#footer" class="social-icon" aria-label="X Twitter" data-social="X (Twitter)">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L1 2h6.5l4.4 5.9L18.9 2Zm-1.1 18h1.7L6.5 3.9H4.7L17.8 20Z"/>
+              </svg>
+            </a>
+            <a href="#footer" class="social-icon" aria-label="Discord" data-social="Discord">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                <path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.7 1.4a18.2 18.2 0 0 0-5.4 0L8.6 3a19.6 19.6 0 0 0-4.9 1.4C.6 9-.2 13.5.2 17.9a19.9 19.9 0 0 0 6 3l1.3-2.1c-.7-.3-1.4-.6-2-.1-.5-.4.2-.8.7-.5 3.8 1.7 7.9 1.7 11.6 0 .5-.3 1.2.1.7.5-.6-.5-1.3-.2-2 .1l1.3 2.1a19.9 19.9 0 0 0 6-3c.5-5.1-.8-9.5-3.5-13.5ZM8.5 14.9c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2Zm7 0c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2Z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Chess.com Inspired Homepage — Educational UI Project. Original branding belongs to Chess.com.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       INTERACTIVE MODALS (Play Now Matchmaking & Auth Modal)
+       ========================================================= -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close modal">&times;</button>
+
+      <!-- Play Matchmaking Panel -->
+      <div id="playModalPanel" hidden>
+        <h2 id="modalTitle" class="modal-title">Start a Chess Match</h2>
+        <p class="modal-subtitle">Choose your preferred time control and opponent mode.</p>
+
+        <div class="time-grid" role="radiogroup" aria-label="Time Controls">
+          <button type="button" class="time-option active" data-control="3 | 2 Blitz" data-seconds="180">⚡ 3 | 2 Blitz</button>
+          <button type="button" class="time-option" data-control="10 | 0 Rapid" data-seconds="600">⏱ 10 | 0 Rapid</button>
+          <button type="button" class="time-option" data-control="1 | 0 Bullet" data-seconds="60">🚀 1 | 0 Bullet</button>
+          <button type="button" class="time-option" data-control="Bot Challenge" data-seconds="600">🤖 Bot Match</button>
+        </div>
+
+        <div class="modal-bot-picker" id="modalBotPicker">
+          <span class="control-label">Select Bot Strength</span>
+          <div class="bot-difficulty-row">
+            <button type="button" class="modal-diff-btn" data-difficulty="easy">Easy (600)</button>
+            <button type="button" class="modal-diff-btn active" data-difficulty="medium">Coach (1200)</button>
+            <button type="button" class="modal-diff-btn" data-difficulty="hard">Master (1800)</button>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-primary btn-full btn-lg" id="confirmPlayBtn">
+          Start Live Match
+        </button>
+      </div>
+
+      <!-- Sign Up / Log In Panel -->
+      <div id="authModalPanel" hidden>
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab active" data-auth-tab="signup">Sign Up</button>
+          <button type="button" class="auth-tab" data-auth-tab="login">Log In</button>
+        </div>
+
+        <h2 class="modal-title" id="authHeading">Create Your Free Account</h2>
+        <p class="modal-subtitle" id="authSubtext">Join millions of players and track your chess rating.</p>
+
+        <form id="authForm" class="auth-form" novalidate>
+          <div class="form-field" id="usernameField">
+            <label for="usernameInput">Username</label>
+            <input type="text" id="usernameInput" placeholder="e.g. GrandmasterOjas" autocomplete="username">
+          </div>
+          <div class="form-field">
+            <label for="emailInput">Email Address</label>
+            <input type="email" id="emailInput" placeholder="you@example.com" required autocomplete="email">
+          </div>
+          <div class="form-field">
+            <label for="passwordInput">Password</label>
+            <input type="password" id="passwordInput" placeholder="Minimum 6 characters" required autocomplete="current-password">
+          </div>
+          <p class="form-error" id="authError" role="alert"></p>
+          <button type="submit" class="btn btn-primary btn-full btn-lg" id="authSubmitBtn">Sign Up Free</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container (for interactive feedback & alerts) -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Main JavaScript -->
+  <script src="js/script.js"></script>
+</body>
+</html>

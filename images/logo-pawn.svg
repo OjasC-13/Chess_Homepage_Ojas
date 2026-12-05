@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
+  <defs>
+    <linearGradient id="pawnGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9be05c"/>
+      <stop offset="100%" stop-color="#5d9932"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="#21201d" stroke="#81b64c" stroke-width="2.5"/>
+  <!-- Pawn Head -->
+  <circle cx="32" cy="20" r="8.5" fill="url(#pawnGrad)"/>
+  <!-- Collar -->
+  <rect x="22" y="29" width="20" height="4" rx="2" fill="#81b64c"/>
+  <!-- Body -->
+  <path d="M25 33 C25 40, 20 45, 18 49 L46 49 C44 45, 39 40, 39 33 Z" fill="url(#pawnGrad)"/>
+  <!-- Base -->
+  <rect x="15" y="49" width="34" height="5" rx="2.5" fill="#6aa03e"/>
+</svg>
